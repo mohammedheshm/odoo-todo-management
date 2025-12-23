@@ -1,0 +1,24 @@
+<odoo>
+    <record id="todo_category" model="ir.module.category">
+        <field name="name">ToDo Tasks</field>
+    </record>
+    <record id="tasks_manager_group" model="res.groups">
+        <field name="name">ToDo Manager</field>
+        <field name="category_id" ref="todo_magnement.todo_category"/>
+    </record>
+    <record id="tasks_user_group" model="res.groups">
+        <field name="name">ToDo User</field>
+        <field name="category_id" ref="todo_magnement.todo_category"/>
+    </record>
+
+<record id="todo_rule_users_only_see_tasks" model="ir.rule">
+    <field name="name">user.sees.only.their.tasks</field>
+    <field name="model_id" ref="todo_magnement.model_todo"/>
+    <field name="domain_force">['|',('create_uid','=',user.id),('assign_to','=',user.id)]</field>
+    <field name="perm_read" eval="True"/>
+    <field name="perm_write" eval="True"/>
+    <field name="perm_create" eval="True"/>
+    <field name="perm_unlink" eval="True"/>
+</record>
+
+</odoo>

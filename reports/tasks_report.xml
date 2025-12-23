@@ -1,0 +1,120 @@
+<odoo>
+    <record id="tasks_report" model="ir.actions.report">
+        <field name="name">Tasks Report</field>
+        <field name="model">todo</field>
+        <field name="report_type">qweb-html</field>
+        <!--<field name="report_type">qweb-pdf</field>-->
+        <field name="binding_model_id" ref="model_todo"/>
+        <field name="binding_type">report</field>
+        <field name="report_name">todo_magnement.tasks_report_template</field>
+    </record>
+
+    <template id="tasks_report_template">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <t t-foreach="docs" t-as="rec">
+
+                    <!-- ============ STYLE ============ -->
+                    <style>
+                        .task-report-container {
+                            width: 80%;
+                            margin: 0 auto;
+                            font-family: 'Arial', sans-serif;
+                            color: #313030;
+                        }
+                        .task-header p {
+                            margin: 5px 0;
+                            font-size: 14px;
+                        }
+                        .task-header strong {
+                            color: #000;
+                        }
+                        .task-description {
+                            margin-top: 10px;
+                            margin-bottom: 15px;
+                        }
+                        .timesheet-table {
+                            width: 100%;
+                            border: 1px solid #b3adad;
+                            border-collapse: collapse;
+                            margin-top: 20px;
+                            text-align: center;
+                            font-size: 13px;
+                        }
+                        .timesheet-table th {
+                            background: #f0f0f0;
+                            color: #313030;
+                            padding: 8px;
+                            border: 1px solid #b3adad;
+                        }
+                        .timesheet-table td {
+                            border: 1px solid #b3adad;
+                            padding: 8px;
+                        }
+                        .timesheet-table .table-title {
+                            background-color: #f2f2f2;
+                            font-weight: bold;
+                            font-size: 15px;
+                        }
+                        .timesheet-total {
+                            background: #f9f9f9;
+                            font-weight: bold;
+                        }
+                    </style>
+                    <!-- ============ END STYLE ============ -->
+
+
+                    <div class="task-report-container">
+
+                        <!-- Header Info -->
+                        <div class="task-header">
+                            <p><strong>TASK:</strong> <t t-esc="rec.task_name"/></p>
+                            <p><strong>Due Date:</strong> <t t-esc="rec.due_date"/></p>
+                            <p><strong>Assign To:</strong> <t t-esc="rec.assign_to.name"/></p>
+                            <p><strong>Estimated Time:</strong> <t t-esc="rec.estimated_time"/> H</p>
+                        </div>
+
+                        <!-- Description -->
+                        <div class="task-description">
+                            <p><strong>Description:</strong></p>
+                            <p><t t-esc="rec.description"/></p>
+                        </div>
+
+                        <!-- Timesheet Table -->
+                        <table class="timesheet-table">
+                            <thead>
+                                <tr>
+                                    <th colspan="4" class="table-title">Timesheet</th>
+                                </tr>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Date</th>
+                                    <th>Description</th>
+                                    <th>Time (h)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-set="counter" t-value="0"/>
+                                <t t-foreach="rec.lines_ids" t-as="line">
+                                    <t t-set="counter" t-value="counter + 1"/>
+                                    <tr>
+                                        <td><t t-esc="counter"/></td>
+                                        <td><t t-esc="line.date"/></td>
+                                        <td><t t-esc="line.description"/></td>
+                                        <td><t t-esc="line.spent_time"/></td>
+                                    </tr>
+                                </t>
+                                <tr class="timesheet-total">
+                                    <td colspan="3">Total Time</td>
+                                    <td><t t-esc="rec.total_time"/> H</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                    </div>
+
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

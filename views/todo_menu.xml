@@ -1,0 +1,13 @@
+<odoo>
+    <menuitem
+            id="todo_tasks_root_menu"
+            name="To-Do App"
+            web_icon="todo_magnement,static/description/icon.png"
+    />
+
+    <menuitem
+            id="All_Tasks_menu"
+            name="To-Do Tasks"
+            parent="todo_tasks_root_menu"/>
+
+</odoo>
